@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XemaGrown | Ekosistem Pertanian Premium</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'earth': '#6B4F3B',
+                        'beige': '#F6F1E9',
+                        'forest': '#2F4F3A',
+                        'matte': '#1A1A1A',
+                        'offwhite': '#FAF9F7',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Premium Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF9F7; }
+        ::-webkit-scrollbar-thumb { background: #6B4F3B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2F4F3A; }
+
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 100ms; }
+        .reveal-delay-2 { transition-delay: 200ms; }
+
+        /* Masonry Grid */
+        .masonry { column-count: 1; column-gap: 1.5rem; }
+        @media (min-width: 768px) { .masonry { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
+
+        /* Hover Zoom */
+        .img-hover-zoom { overflow: hidden; }
+        .img-hover-zoom img { transition: transform 0.7s ease; }
+        .img-hover-zoom:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-offwhite text-matte font-sans antialiased selection:bg-forest selection:text-white">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 top-0 bg-transparent text-white border-b border-transparent">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-serif font-bold tracking-wider">Xema<span class="text-beige/80">Grown</span></a>
+            
+            <div class="hidden md:flex space-x-8 items-center text-sm font-medium tracking-wide">
+                <a href="#ekosistem" class="hover:text-beige transition-colors">Cara Kerja Kami</a>
+                <a href="#produk" class="hover:text-beige transition-colors">Beli Produk</a>
+                <a href="#keunggulan" class="hover:text-beige transition-colors">Keunggulan</a>
+                <a href="#galeri" class="hover:text-beige transition-colors">Galeri</a>
+            </div>
+
+            <div class="hidden md:block">
+                <a href="https://wa.me/6283125270958" target="_blank" class="flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all shadow-lg backdrop-blur-sm">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?q=80&w=2574&auto=format&fit=crop" alt="Pemandangan Kebun" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-b from-matte/70 via-matte/50 to-matte/90"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto mt-20">
+            <div class="reveal">
+                <span class="uppercase tracking-[0.2em] text-beige text-xs md:text-sm font-semibold mb-6 block">Lebih Dari Sekadar Bertani</span>
+                <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl text-white font-medium leading-tight mb-6">
+                    Menumbuhkan Masa Depan <br/><span class="italic text-beige">Pertanian Sehat</span>
+                </h1>
+                <p class="text-base md:text-xl text-offwhite/90 max-w-2xl mx-auto font-light leading-relaxed mb-12">
+                    Kami menggabungkan peternakan, perikanan, dan kebun sayur organik menjadi satu sistem yang saling menguntungkan dan tanpa limbah terbuang.
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal reveal-delay-1">
+                <a href="#produk" class="w-full sm:w-auto bg-forest text-white px-8 py-4 rounded-sm text-sm uppercase tracking-wider font-medium hover:bg-forest/80 transition-colors shadow-lg">
+                    Beli Produk Kami
+                </a>
+                <a href="#ekosistem" class="w-full sm:w-auto bg-transparent border border-white/30 text-white px-8 py-4 rounded-sm text-sm uppercase tracking-wider font-medium hover:bg-white hover:text-matte transition-all">
+                    Lihat Cara Kerja
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Indicators -->
+    <section class="bg-forest py-6 border-y border-forest/20 relative z-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-6 md:gap-12 text-beige/90 text-xs md:text-sm font-semibold tracking-wide uppercase">
+                <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-beige"></div> 100% Organik</div>
+                <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-beige"></div> Tanpa Bahan Kimia</div>
+                <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-beige"></div> Produk Lokal Segar</div>
+                <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-beige"></div> Ramah Lingkungan</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ekosistem" class="py-24 bg-beige relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-3xl md:text-4xl text-matte mb-4">Bagaimana Kami Bekerja?</h2>
+                <p class="text-earth max-w-2xl mx-auto text-base">Semua hal di peternakan dan kebun kami saling terhubung. Tidak ada yang terbuang sia-sia, semuanya dimanfaatkan kembali menjadi energi atau pupuk.</p>
+            </div>
+
+            <!-- Simple Icons Steps -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal reveal-delay-1 max-w-5xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-earth/10">
+                    <div class="text-4xl mb-4">🐄</div>
+                    <h3 class="font-bold text-matte mb-2">1. Peternakan Sehat</h3>
+                    <p class="text-xs text-earth">Hewan diternak dengan pakan alami, menghasilkan daging berkualitas.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-earth/10">
+                    <div class="text-4xl mb-4">♻️</div>
+                    <h3 class="font-bold text-matte mb-2">2. Daur Ulang Alami</h3>
+                    <p class="text-xs text-earth">Kotoran hewan tidak dibuang, melainkan diproses menjadi pupuk alami.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-earth/10">
+                    <div class="text-4xl mb-4">🥬</div>
+                    <h3 class="font-bold text-matte mb-2">3. Kebun Subur</h3>
+                    <p class="text-xs text-earth">Pupuk alami digunakan untuk menyuburkan sayuran segar bebas pestisida.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-earth/10">
+                    <div class="text-4xl mb-4">🌾</div>
+                    <h3 class="font-bold text-matte mb-2">4. Kembali ke Alam</h3>
+                    <p class="text-xs text-earth">Sisa panen sayur diolah kembali menjadi pakan ternak bergizi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk" class="py-24 bg-offwhite">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-3xl md:text-4xl text-matte mb-4">Beli Produk Kami</h2>
+                <p class="text-earth text-base max-w-2xl mx-auto">Pesan langsung hasil panen, ternak, dan produk ekosistem terbaik kami. Segar dari kebun, langsung ke tempat Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Kategori 1: Produk Hewani -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden group reveal">
+                    <div class="h-56 overflow-hidden">
+                        <img src="image_58ac7e.jpg" alt="Produk Hewani" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-6 flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-matte mb-2">Produk Hewani</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow"><strong>Tersedia:</strong> Telur ayam omega 3, daging ayam, ikan lele, ikan mujair, ikan mas. Hasil ternak sehat dengan pakan berkualitas.</p>
+                        <button onclick="pilihProduk('Produk Hewani')" class="w-full bg-forest text-white py-3 rounded text-sm font-bold hover:bg-forest/80 transition-colors">
+                            Pilih Kategori Ini
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kategori 2: Produk Hidroponik -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden group reveal reveal-delay-1">
+                    <div class="h-56 overflow-hidden">
+                        <img src="image_58afc9.jpg" alt="Sayuran Hidroponik" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-6 flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-matte mb-2">Produk Hidroponik</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow"><strong>Tersedia:</strong> Selada hijau, kangkung, bayam, sawi putih, kembang kol, dan sawi hijau. Segar, renyah, dan bebas pestisida.</p>
+                        <button onclick="pilihProduk('Produk Hidroponik')" class="w-full bg-forest text-white py-3 rounded text-sm font-bold hover:bg-forest/80 transition-colors">
+                            Pilih Kategori Ini
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kategori 3: Limbah Organik & Pupuk -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden group reveal reveal-delay-2">
+                    <div class="h-56 overflow-hidden">
+                        <img src="image_58a89e.jpg" alt="Limbah Organik" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-6 flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-matte mb-2">Limbah Organik Olahan</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow"><strong>Tersedia:</strong> Kasgot (bekas maggot), kascing (bekas cacing), pupuk kompos, eco enzym, dan air lindi fermentasi.</p>
+                        <button onclick="pilihProduk('Limbah Organik Olahan')" class="w-full bg-forest text-white py-3 rounded text-sm font-bold hover:bg-forest/80 transition-colors">
+                            Pilih Kategori Ini
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kategori 4: Pakan Ternak Alternatif -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden group reveal">
+                    <div class="h-56 overflow-hidden">
+                        <img src="image_58a3ec.jpg" alt="Pakan Alternatif" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-6 flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-matte mb-2">Pakan Ternak Alternatif</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow"><strong>Tersedia:</strong> Maggot BSF, cacing tanah, dan azolla. Solusi pakan tinggi protein untuk ternak Anda.</p>
+                        <button onclick="pilihProduk('Pakan Ternak Alternatif')" class="w-full bg-forest text-white py-3 rounded text-sm font-bold hover:bg-forest/80 transition-colors">
+                            Pilih Kategori Ini
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kategori 5: Produk Jamur -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden group reveal reveal-delay-1">
+                    <div class="h-56 overflow-hidden">
+                        <img src="image_58ac02.jpg" alt="Produk Jamur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-6 flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-matte mb-2">Produk Jamur</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow"><strong>Tersedia:</strong> Jamur tiram segar dan jamur kancing. Dibudidayakan di ruangan steril untuk kualitas terbaik.</p>
+                        <button onclick="pilihProduk('Produk Jamur')" class="w-full bg-forest text-white py-3 rounded text-sm font-bold hover:bg-forest/80 transition-colors">
+                            Pilih Kategori Ini
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="keunggulan" class="py-24 bg-matte text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="uppercase tracking-[0.2em] text-earth text-sm font-semibold mb-4 block">Komitmen Kami</span>
+                    <h2 class="font-serif text-4xl md:text-5xl mb-6 leading-tight">Pertanian yang <br/><span class="text-forest italic">Merawat Alam</span></h2>
+                    <p class="text-gray-400 text-base leading-relaxed mb-8 max-w-lg">
+                        Kami tidak merusak alam untuk mendapatkan hasil panen. Dengan metode modern, kami memproduksi makanan sehat dengan dampak lingkungan yang sangat kecil.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 reveal reveal-delay-1">
+                    <div class="bg-white/5 p-6 rounded-lg border border-white/10">
+                        <div class="text-4xl font-serif text-beige mb-2">100<span class="text-2xl text-forest">%</span></div>
+                        <div class="text-sm text-gray-300">Sampah Didaur Ulang</div>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-lg border border-white/10">
+                        <div class="text-4xl font-serif text-beige mb-2">90<span class="text-2xl text-forest">%</span></div>
+                        <div class="text-sm text-gray-300">Lebih Hemat Air</div>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-lg border border-white/10">
+                        <div class="text-4xl font-serif text-beige mb-2">0<span class="text-2xl text-forest">%</span></div>
+                        <div class="text-sm text-gray-300">Tanpa Pestisida Kimia</div>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-lg border border-white/10">
+                        <div class="text-4xl font-serif text-beige mb-2">24<span class="text-2xl text-forest">/7</span></div>
+                        <div class="text-sm text-gray-300">Kesegaran Terjamin</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pesan" class="py-24 bg-beige border-t border-earth/20">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col lg:flex-row reveal">
+                
+                <!-- Left: Info -->
+                <div class="lg:w-5/12 bg-forest text-white p-10 flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <h2 class="font-serif text-3xl mb-4">Beli & Atur Pengiriman</h2>
+                        <p class="text-offwhite/90 mb-8 text-sm leading-relaxed">
+                            Isi data diri Anda di formulir ini. Setelah klik tombol, Anda akan diarahkan ke WhatsApp kami untuk menyelesaikan pembayaran dan mengatur jadwal pengiriman.
+                        </p>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center gap-3 text-sm">
+                                <span class="bg-white/20 p-2 rounded-full">✅</span> Respon Cepat
+                            </div>
+                            <div class="flex items-center gap-3 text-sm">
+                                <span class="bg-white/20 p-2 rounded-full">✅</span> Pengiriman Aman & Segar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="lg:w-7/12 p-10 bg-white">
+                    <h3 class="font-bold text-xl text-matte mb-6">Formulir Pesanan</h3>
+                    
+                    <div id="form_error" class="hidden mb-4 p-3 bg-red-100 text-red-700 text-sm rounded border border-red-200">
+                        Mohon isi Nama, No Telepon/WA, dan Alamat Anda.
+                    </div>
+
+                    <form class="space-y-5" onsubmit="event.preventDefault(); prosesPesanan();">
+                        <div>
+                            <label class="block text-xs font-bold text-earth mb-1">Kategori Produk *</label>
+                            <select id="input_produk" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-forest bg-gray-50">
+                                <option value="Belum Memilih">-- Pilih Kategori --</option>
+                                <option value="Produk Hewani">Produk Hewani</option>
+                                <option value="Produk Hidroponik">Produk Hidroponik</option>
+                                <option value="Limbah Organik Olahan">Limbah Organik Olahan (Pupuk)</option>
+                                <option value="Pakan Ternak Alternatif">Pakan Ternak Alternatif</option>
+                                <option value="Produk Jamur">Produk Jamur</option>
+                                <option value="Campuran / Banyak Kategori">Pesan Banyak Kategori Sekaligus</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-earth mb-1">Alamat Lengkap Pengiriman *</label>
+                            <textarea id="input_alamat" rows="2" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-forest bg-gray-50" placeholder="Nama Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Kode Pos"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-earth mb-1">Detail Barang yang Dibeli & Catatan *</label>
+                            <textarea id="input_catatan" rows="3" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-forest bg-gray-50" placeholder="Sebutkan spesifik barang & jumlahnya (Contoh: 2kg Telur Omega 3, 5 ikat Kangkung, 10kg Maggot, kirim hari Sabtu pagi)"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-[#25D366] text-white font-bold px-8 py-4 rounded hover:bg-[#20bd5a] transition-colors flex justify-center items-center gap-2 shadow-lg">
+                            Lanjut Pembayaran via WhatsApp
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-24 bg-offwhite">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-3xl md:text-4xl text-matte mb-4">Galeri Kami</h2>
+                <p class="text-earth">Melihat lebih dekat kualitas dari kebun dan fasilitas peternakan XemaGrown.</p>
+            </div>
+            
+            <div class="masonry reveal reveal-delay-1">
+                <div class="masonry-item rounded-sm overflow-hidden img-hover-zoom">
+                    <img src="https://images.unsplash.com/photo-1592982537447-6f2b6a0e681c?q=80&w=2670&auto=format&fit=crop" alt="Tractor" class="w-full h-auto object-cover rounded-sm">
+                </div>
+                <div class="masonry-item rounded-sm overflow-hidden img-hover-zoom">
+                    <img src="https://images.unsplash.com/photo-1628183204907-fb2526c483dd?q=80&w=2574&auto=format&fit=crop" alt="Sayuran Segar" class="w-full h-auto object-cover rounded-sm">
+                </div>
+                <div class="masonry-item rounded-sm overflow-hidden img-hover-zoom">
+                    <img src="https://images.unsplash.com/photo-1595821035043-41a340b0f49d?q=80&w=2670&auto=format&fit=crop" alt="Kolam Ikan" class="w-full h-auto object-cover rounded-sm">
+                </div>
+                <div class="masonry-item rounded-sm overflow-hidden img-hover-zoom">
+                    <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?q=80&w=2674&auto=format&fit=crop" alt="Sapi Sehat" class="w-full h-auto object-cover rounded-sm">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-matte text-offwhite/60 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="text-2xl font-serif font-bold tracking-wider text-white mb-4 block">Xema<span class="text-beige/80">Grown</span></a>
+                    <p class="text-sm">Menyediakan produk hasil bumi segar, sehat, dan diproses dengan penuh tanggung jawab terhadap alam.</p>
+                </div>
+                <div>
+                    <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#ekosistem" class="hover:text-beige transition-colors">Cara Kerja</a></li>
+                        <li><a href="#produk" class="hover:text-beige transition-colors">Daftar Produk</a></li>
+                        <li><a href="#pesan" class="hover:text-beige transition-colors">Pesan Sekarang</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Kontak Kami</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>WhatsApp: +62 831 2527 0958</li>
+                        <li>Email: halo@xemagrown.com</li>
+                        <li>Lokasi: Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-6 border-t border-white/10 text-xs flex justify-between">
+                <p>&copy; 2026 XemaGrown Ecosystem. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navbar Background Effect on Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-matte/95', 'backdrop-blur-md', 'border-white/10', 'py-3');
+                    navbar.classList.remove('bg-transparent', 'border-transparent', 'py-4');
+                } else {
+                    navbar.classList.remove('bg-matte/95', 'backdrop-blur-md', 'border-white/10', 'py-3');
+                    navbar.classList.add('bg-transparent', 'border-transparent', 'py-4');
+                }
+            });
+
+            // Intersection Observer for Animations
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+
+        // Function dipanggil saat klik "Beli Sekarang" di card produk
+        function pilihProduk(namaProduk) {
+            const dropdown = document.getElementById('input_produk');
+            dropdown.value = namaProduk;
+            
+            // Scroll otomatis ke formulir pemesanan
+            document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Function untuk mengirim formulir ke WhatsApp
+        function prosesPesanan() {
+            const nama = document.getElementById('input_nama').value.trim();
+            const telp = document.getElementById('input_telp').value.trim();
+            const produk = document.getElementById('input_produk').value;
+            const alamat = document.getElementById('input_alamat').value.trim();
+            const catatan = document.getElementById('input_catatan').value.trim();
+            const errorBox = document.getElementById('form_error');
+
+            // Validasi Sederhana
+            if (!nama || !telp || !alamat) {
+                errorBox.classList.remove('hidden');
+                return;
+            } else {
+                errorBox.classList.add('hidden');
+            }
+
+            // Menyusun format pesan WhatsApp
+            const pesan = `Halo Admin XemaGrown, saya ingin melakukan pemesanan.%0A%0A` +
+                          `*Detail Pesanan:*%0A` +
+                          `- Produk: ${produk}%0A` +
+                          `- Nama: ${nama}%0A` +
+                          `- No Telp/WA: ${telp}%0A` +
+                          `- Alamat Pengiriman: ${alamat}%0A` +
+                          `- Catatan Khusus: ${catatan ? catatan : '-' }%0A%0A` +
+                          `Mohon informasi mengenai total biaya dan metode pembayaran. Terima kasih.`;
+
+            // Redirect ke Link WhatsApp
+            const nomorWA = "6283125270958";
+            const urlWA = `https://wa.me/${nomorWA}?text=${pesan}`;
+            
+            window.open(urlWA, '_blank');
+        }
+    </script>
+</body>
+</html>
